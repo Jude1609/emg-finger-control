@@ -1,0 +1,29 @@
+# Build / toolchain
+build/
+install/
+log/
+.node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# PlatformIO / Arduino
+.pio/
+.pioenvs/
+.piolibdeps/
+firmware/prebuilt/
+
+# Models & data (large / generated)
+models/*.joblib
+models/*.pkl
+data/*.csv
+data/raw_session.csv
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
