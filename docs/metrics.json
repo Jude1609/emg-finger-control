@@ -1,0 +1,23 @@
+{
+  "accuracy": 0.6062,
+  "n_windows": 7892,
+  "n_features": 36,
+  "classes": [
+    "index",
+    "middle",
+    "pinky",
+    "rest",
+    "ring",
+    "thumb"
+  ],
+  "folds": 5,
+  "per_class_f1": {
+    "index": 0.4132,
+    "middle": 0.345,
+    "pinky": 0.5004,
+    "rest": 0.7204,
+    "ring": 0.5294,
+    "thumb": 0.4899
+  },
+  "macro_f1": 0.4997
+}

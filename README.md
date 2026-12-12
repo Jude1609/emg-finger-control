@@ -30,8 +30,27 @@ NPG-Lite EMG sensor ──serial──▶ acquire.py ──▶ data/*.csv
 - Embedded firmware (PlatformIO) included
 
 ## Results
-> Fill in from your last run (`python/train.py` output): accuracy, confusion matrix, per-class F1.
-> Add `docs/confusion_matrix.png` here.
+
+**Grouped 5-fold cross-validation** (splits by repetition, so windows from the same rep never leak across train/test). ~7.9k windows, 36 features, 6 classes.
+
+| Model | Window | Accuracy | Macro-F1 |
+|---|---:|---:|---:|
+| **RandomForest (deployed)** | 0.25 s | **60.6%** | **0.50** |
+| ExtraTrees | 0.50 s | 63.4% | 0.54 |
+| HistGradientBoosting | 0.25 s | 60.3% | 0.51 |
+| SVM (RBF) | 0.50 s | 54.2% | 0.50 |
+| LDA | 0.50 s | 58.4% | 0.45 |
+
+![Confusion matrix](docs/confusion_matrix.png)
+
+Per-class F1 (deployed RF): **rest 0.72** · ring 0.53 · pinky 0.50 · thumb 0.49 · index 0.41 · middle 0.35
+
+> Honest baseline — 6 classes from 3 sEMG channels is genuinely hard, and "rest" dominates the data. This is a solid starting point, not a finished product. Next steps: more electrodes/channels, per-user calibration, and a temporal model (LSTM / Temporal CNN) on the windowed features.
+
+Reproduce the report:
+```bash
+python python/report.py   # writes docs/confusion_matrix.png + docs/metrics.json
+```
 
 ## Quick Start
 ```bash
@@ -53,6 +72,7 @@ python python/infer.py --synthetic  # without board
 |---|---|
 | `python/acquire.py` | Guided labeled EMG recording |
 | `python/train.py` | Feature extraction + RandomForest training/CV |
+| `python/report.py` | Evaluation report + confusion-matrix figure |
 | `python/infer.py` | Real-time streaming prediction |
 | `python/emg_common.py` | Signal processing, serial, features |
 | `firmware/` | Device firmware (PlatformIO) |
